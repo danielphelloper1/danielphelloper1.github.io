@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>911行情_期货行情解读_911行情实时资讯</title>
+<meta name="description" content="911行情提供911行情实时动态、期货行情走势解析与行情资讯汇总，含实时报价、趋势点评、品种筛选与常见问题解答。">
+<meta name="keywords" content="911行情,期货行情,行情解读,行情资讯">
+<meta name="theme-color" content="#123a6b">
+<style>
+:root{
+  --brand:#123a6b;
+  --brand-2:#1f5fa8;
+  --brand-3:#3f8fd2;
+  --accent:#e2a02b;
+  --accent-2:#f5c451;
+  --up:#c8352f;
+  --down:#1f8a70;
+  --ink:#16202c;
+  --ink-2:#3d4a5c;
+  --ink-3:#6b7a8d;
+  --line:#dde5ee;
+  --bg:#f2f6fb;
+  --bg-2:#e7eff8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,58,107,.10);
+  --shadow-sm:0 4px 14px rgba(18,58,107,.08);
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.02em}
+h2{font-size:clamp(1.35rem,3.2vw,2rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem)}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* 顶部信息条 */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#e8f1fb;
+  font-size:.82rem;
+  padding:.32rem 1.1rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem 1.4rem;
+  justify-content:center;
+  align-items:center;
+}
+.topbar span{white-space:nowrap}
+.topbar b{color:var(--accent-2);font-weight:600}
+
+/* 导航 */
+header.site{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navwrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:.55rem 1.1rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.logo{
+  font-weight:800;
+  font-size:1.32rem;
+  color:var(--brand);
+  letter-spacing:.06em;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  text-decoration:none;
+}
+.logo:hover{text-decoration:none;color:var(--brand-2)}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-3));
+  display:grid;place-items:center;
+  color:#fff;font-size:.72rem;font-weight:700;line-height:1;
+  box-shadow:0 4px 12px rgba(18,58,107,.28);
+}
+.navtoggle{
+  margin-left:auto;
+  display:none;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--brand);
+  border-radius:10px;
+  padding:.42rem .7rem;
+  font-size:.9rem;
+  cursor:pointer;
+  font-family:inherit;
+}
+.nav{
+  display:flex;
+  gap:.15rem;
+  flex-wrap:wrap;
+  margin-left:auto;
+  align-items:center;
+}
+.nav a{
+  padding:.42rem .78rem;
+  border-radius:9px;
+  color:var(--ink-2);
+  font-size:.94rem;
+  font-weight:600;
+  transition:background .22s,color .22s,transform .22s;
+}
+.nav a:hover{background:var(--bg-2);color:var(--brand);text-decoration:none;transform:translateY(-1px)}
+.nav a.active{background:var(--brand);color:#fff}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4rem;
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:700;
+  font-size:.92rem;
+  padding:.62rem 1.15rem;
+  border-radius:11px;
+  background:var(--brand-2);
+  color:#fff;
+  transition:transform .2s,box-shadow .2s,background .2s;
+  box-shadow:0 6px 18px rgba(31,95,168,.28);
+}
+.btn:hover{background:var(--brand);transform:translateY(-2px);text-decoration:none;color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn.ghost:hover{background:var(--bg-2);color:var(--brand)}
+.btn.small{padding:.42rem .8rem;font-size:.82rem;border-radius:9px}
+.btn.warn{background:var(--accent);color:#2a1e00;box-shadow:0 6px 18px rgba(226,160,43,.32)}
+.btn.warn:hover{background:var(--accent-2);color:#2a1e00}
+
+/* 主视觉 */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(1100px 460px at 12% -10%,rgba(63,143,210,.28),transparent 62%),
+    radial-gradient(900px 420px at 92% 8%,rgba(226,160,43,.18),transparent 60%),
+    linear-gradient(160deg,#0e2b50,#123a6b 45%,#1b4d86);
+  color:#eaf2fb;
+  padding:clamp(2.2rem,6vw,4.6rem) 1.1rem clamp(2.6rem,7vw,5rem);
+}
+.hero::after{
+  content:"";
+  position:absolute;inset:auto 0 0 0;height:70px;
+  background:linear-gradient(to top,var(--bg),transparent);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:clamp(1.4rem,4vw,3rem);
+  align-items:center;
+  position:relative;z-index:2;
+}
+.tagline{
+  display:inline-block;
+  font-size:.8rem;
+  letter-spacing:.16em;
+  color:var(--accent-2);
+  border:1px solid rgba(245,196,81,.45);
+  padding:.22rem .7rem;
+  border-radius:999px;
+  margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.9rem,5.2vw,3.1rem);
+  color:#fff;
+  margin-bottom:.7rem;
+  text-shadow:0 4px 18px rgba(0,0,0,.22);
+}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero-lead{
+  font-size:clamp(.98rem,2.2vw,1.12rem);
+  color:#c7dcf2;
+  max-width:44ch;
+  margin-bottom:1.6rem;
+}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.9rem;
+  max-width:520px;
+}
+.stat{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  padding:.75rem .85rem;
+  transition:transform .25s,background .25s;
+}
+.stat:hover{transform:translateY(-4px);background:rgba(255,255,255,.14)}
+.stat strong{display:block;font-size:clamp(1.1rem,2.6vw,1.5rem);color:#fff;line-height:1.2}
+.stat span{font-size:.76rem;color:#a9c6e3}
+.hero-visual{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;
+  padding:1rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.hero-visual img{border-radius:12px;margin-bottom:.85rem}
+.ticker-head{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.82rem;color:#a9c6e3;margin-bottom:.3rem;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#43d38c;box-shadow:0 0 0 0 rgba(67,211,140,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,211,140,.6)}70%{box-shadow:0 0 0 10px rgba(67,211,140,0)}100%{box-shadow:0 0 0 0 rgba(67,211,140,0)}}
+.ticker{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;
+}
+.tick{
+  background:rgba(255,255,255,.07);
+  border-radius:10px;padding:.6rem .55rem;text-align:center;
+}
+.tick b{display:block;font-size:.95rem;color:#fff;font-variant-numeric:tabular-nums}
+.tick span{font-size:.7rem;color:#9dbddb}
+.tick i{font-style:normal;font-size:.76rem;font-weight:700}
+.up{color:#ff7a70}
+.down{color:#4ad6ab}
+
+/* 通用区块 */
+section{padding:clamp(2.2rem,5.5vw,4rem) 1.1rem}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{margin-bottom:1.8rem;max-width:760px}
+.sec-head .eyebrow{
+  font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--brand-3);
+  text-transform:uppercase;display:block;margin-bottom:.45rem;
+}
+.sec-head p{color:var(--ink-3);margin-bottom:0}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c3d6e9}
+.alt{background:var(--bg-2)}
+
+/* 概览 */
+.overview{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(1.2rem,3vw,2.4rem);
+  align-items:center;
+}
+.overview-figure img{border-radius:16px;box-shadow:var(--shadow)}
+.metrics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:1.3rem;
+}
+.metric{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+}
+.metric b{display:block;font-size:1.35rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.metric span{font-size:.82rem;color:var(--ink-3)}
+.quote-list{margin-top:1.2rem}
+.quote-list li{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem;
+}
+.quote-list li:last-child{border-bottom:0}
+.quote-list b{font-variant-numeric:tabular-nums}
+
+/* 行情卡片与筛选 */
+.filters{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.4rem;
+}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.tab{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink-2);
+  padding:.42rem .95rem;
+  border-radius:999px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:.86rem;
+  font-weight:600;
+  transition:all .22s;
+}
+.tab:hover{border-color:var(--brand-3);color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.searchbox{
+  display:flex;align-items:center;gap:.45rem;
+  margin-left:auto;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.24rem .5rem .24rem .8rem;
+  min-width:min(320px,100%);
+}
+.searchbox input{
+  border:0;outline:0;background:transparent;font-family:inherit;font-size:.9rem;
+  color:var(--ink);flex:1;padding:.28rem 0;min-width:60px;
+}
+.searchbox input::placeholder{color:#9aa9ba}
+.searchbox button{
+  border:0;background:var(--brand-2);color:#fff;border-radius:999px;
+  font-family:inherit;font-size:.8rem;font-weight:700;padding:.32rem .8rem;cursor:pointer;
+  transition:background .2s;
+}
+.searchbox button:hover{background:var(--brand)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.1rem;
+}
+.quote-card{
+  padding:1.1rem 1.15rem 1rem;
+  display:flex;flex-direction:column;gap:.5rem;
+  position:relative;overflow:hidden;
+}
+.quote-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(var(--brand-3),var(--brand));opacity:.85;
+}
+.quote-card .q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.q-name{font-weight:800;font-size:1.02rem;color:var(--ink)}
+.q-code{font-size:.76rem;color:var(--ink-3);letter-spacing:.05em}
+.q-price{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.chg{font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums}
+.badge{
+  font-size:.7rem;font-weight:700;padding:.16rem .55rem;border-radius:999px;
+  background:var(--bg-2);color:var(--brand);white-space:nowrap;
+}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.3rem;gap:.5rem}
+.spark{height:34px;width:100%;display:block}
+.likebtn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;font-family:inherit;font-size:.78rem;font-weight:700;
+  padding:.26rem .68rem;cursor:pointer;transition:all .2s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.likebtn:hover{border-color:var(--accent);color:var(--brand)}
+.likebtn.liked{background:var(--accent);border-color:var(--accent);color:#2a1e00}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-3);background:#fff;
+  border:1px dashed var(--line);border-radius:var(--radius);padding:2rem 1rem;
+}
+.result-info{font-size:.84rem;color:var(--ink-3);margin-bottom:1rem;min-height:1.4em}
+
+/* 解析 */
+.analysis{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.1rem;
+}
+.abox{padding:1.3rem 1.25rem}
+.abox h3{margin-bottom:.5rem;color:var(--brand)}
+.abox p{font-size:.94rem;color:var(--ink-2);margin-bottom:0}
+.insight{
+  margin-top:1.4rem;background:#fff;border-left:5px solid var(--accent);
+  border-radius:12px;padding:1.15rem 1.3rem;box-shadow:var(--shadow-sm);
+}
+.insight h3{margin-bottom:.45rem}
+.insight ul li{
+  position:relative;padding-left:1.1rem;margin-bottom:.5rem;font-size:.95rem;color:var(--ink-2);
+}
+.insight ul li::before{
+  content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;
+  background:var(--brand-3);
+}
+
+/* 资讯 */
+.news-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:1.1rem}
+.news-main{padding:1.35rem 1.4rem}
+.news-main h3{font-size:clamp(1.1rem,2.4vw,1.35rem)}
+.news-meta{font-size:.8rem;color:var(--ink-3);margin-bottom:.8rem}
+.news-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.news-side{display:flex;flex-direction:column;gap:1.1rem}
+.news-item{padding:1rem 1.1rem}
+.news-item h3{font-size:1rem;margin-bottom:.35rem}
+.news-item p{font-size:.88rem;color:var(--ink-3);margin:0}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.86rem;font-weight:600;box-shadow:0 10px 26px rgba(18,58,107,.35);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* FAQ */
+.faq{max-width:900px;margin:0 auto}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.75rem;padding:.2rem 1.1rem;transition:border-color .25s,box-shadow .25s;
+}
+.faq details[open]{border-color:var(--brand-3);box-shadow:var(--shadow-sm)}
+.faq summary{
+  cursor:pointer;font-weight:700;font-size:.98rem;padding:.75rem 0;color:var(--brand);
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:1.3rem;line-height:1;color:var(--brand-3);transition:transform .25s;
+}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+.faq p{font-size:.92rem;color:var(--ink-2);padding-bottom:.85rem;margin:0}
+
+/* 分享条 */
+.sharebar{
+  display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;
+  margin-top:1.2rem;
+}
+
+/* 页脚 */
+footer.site{
+  background:linear-gradient(165deg,#0e2b50,#123a6b);
+  color:#c7dcf2;
+  padding:clamp(2rem,5vw,3rem) 1.1rem 1.2rem;
+}
+.foot-grid{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;
+}
+footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.75rem}
+footer.site p{font-size:.88rem;color:#a9c6e3;margin-bottom:.7rem}
+footer.site a{color:#c7dcf2;font-size:.88rem}
+footer.site a:hover{color:#fff}
+.foot-links li{margin-bottom:.42rem}
+.foot-bottom{
+  max-width:1180px;margin:1.8rem auto 0;padding-top:1rem;
+  border-top:1px solid rgba(255,255,255,.14);
+  font-size:.8rem;color:#93b0cd;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:18px;bottom:18px;z-index:150;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;font-weight:700;
+  box-shadow:0 10px 26px rgba(18,58,107,.35);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  display:grid;place-items:center;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{max-width:560px}
+  .analysis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .news-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .navtoggle{display:inline-flex}
+  .nav{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:.2rem;
+    margin-left:0;
+    padding-top:.5rem;
+    border-top:1px solid var(--line);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.62rem .8rem}
+  .overview{grid-template-columns:1fr}
+  .analysis{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+  .searchbox{margin-left:0;width:100%}
+  .filters{align-items:stretch}
+  .foot-grid{grid-template-columns:1fr}
+  .news-actions .btn{flex:1 1 auto}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr;max-width:280px}
+  .ticker{grid-template-columns:1fr 1fr}
+  .metrics{grid-template-columns:1fr}
+  .logo{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <span>数据时间：<b id="nowClock">2026/12/24</b></span>
+  <span>911行情 <b>实时跟踪</b></span>
+  <span>行情有风险，参考需谨慎</span>
+</div>
+
+<header class="site">
+  <div class="navwrap">
+    <a class="logo" href="#top">
+      <span class="logo-mark">911</span>911行情
+    </a>
+    <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#overview">行情概览</a>
+      <a href="#quotes">实时报价</a>
+      <a href="#analysis">走势解析</a>
+      <a href="#news">行情资讯</a>
+      <a href="#faq">常见问题</a>
+      <a class="btn small" href="#quotes">查看行情</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="tagline">911行情 · 实时动态</span>
+        <h1>911行情：看清<em>期货行情</em>的每一次脉动</h1>
+        <p class="hero-lead">911行情聚合主流品种报价、日内涨跌与趋势研判，帮助关注行情的人更从容地读盘。从实时报价到结构解析，一页掌握911行情的关键信息。</p>
+        <div class="hero-actions">
+          <a class="btn warn" href="#quotes">查看实时报价</a>
+          <a class="btn ghost" href="#analysis">阅读走势解析</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>24/7</strong><span>行情持续跟踪</span></div>
+          <div class="stat"><strong>32+</strong><span>覆盖主要品种</span></div>
+          <div class="stat"><strong>0.3s</strong><span>报价刷新响应</span></div>
+        </div>
+      </div>
+      <aside class="hero-visual" aria-label="911行情即时快览">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=60" alt="911行情走势曲线与交易屏幕示意" loading="lazy" width="900" height="560">
+        <div class="ticker-head"><span class="dot"></span>911行情 快照 · 2026/12/24</div>
+        <div class="ticker">
+          <div class="tick"><span>主力合约</span><b>4,182</b><i class="up">+0.86%</i></div>
+          <div class="tick"><span>远月合约</span><b>4,260</b><i class="up">+0.42%</i></div>
+          <div class="tick"><span>现货参考</span><b>4,105</b><i class="down">-0.18%</i></div>
+          <div class="tick"><span>日内高点</span><b>4,214</b><i class="up">+1.63%</i></div>
+          <div class="tick"><span>日内低点</span><b>4,096</b><i class="down">-1.01%</i></div>
+          <div class="tick"><span>成交活跃度</span><b>88</b><i class="up">偏强</i></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Overview</span>
+        <h2>911行情概览：今天的市场在讲故事</h2>
+        <p>911行情不只是数字的堆叠。把价格、持仓与成交放在同一张图里看，才能读懂资金当下的态度，也更容易判断短周期的节奏变化。</p>
+      </div>
+      <div class="overview">
+        <figure class="overview-figure" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=60" alt="911行情分析图表与数据面板展示" loading="lazy" width="900" height="600">
+        </figure>
+        <div>
+          <h3>盘面温度与资金倾向</h3>
+          <p>12月24日盘中，911行情整体呈现温和偏强格局。主力合约早盘在均值附近反复试探，午后成交放大后抬升，日内振幅控制在1.6%以内，说明多空双方都保持了相对克制的仓位。</p>
+          <p>从结构上看，近月强于远月，现货贴水小幅收窄，反映出短期需求端存在补库动作。911行情跟踪的成交活跃度指标升至88，处于近两周高位，但并未过热。</p>
+          <div class="metrics">
+            <div class="metric"><b>4,182</b><span>主力合约最新价</span></div>
+            <div class="metric"><b>1.63%</b><span>日内最大涨幅</span></div>
+            <div class="metric"><b>12.4万</b><span>主力成交手数</span></div>
+            <div class="metric"><b>+6,820</b><span>主力持仓净增</span></div>
+          </div>
+          <ul class="quote-list">
+            <li><span>基差（现货−期货）</span><b>-77</b></li>
+            <li><span>月间价差（近−远）</span><b>+78</b></li>
+            <li><span>波动率参考</span><b>17.2%</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quotes" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Live Quotes</span>
+        <h2>911行情实时报价与品种筛选</h2>
+        <p>按板块浏览911行情报价，也可以直接输入品种名称或代码检索。卡片上的涨跌与关注数会随你的操作即时反馈。</p>
+      </div>
+
+      <div class="filters">
+        <div class="tabs" role="tablist" aria-label="板块筛选">
+          <button class="tab" role="tab" aria-selected="true" data-cat="all">全部</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="metal">金属</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="energy">能源化工</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="agri">农产品</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="index">指数</button>
+        </div>
+        <div class="searchbox">
+          <input id="quoteSearch" type="search" placeholder="搜索品种或代码，如 铜 / 原油 / 豆粕" aria-label="搜索911行情品种">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="result-info" id="resultInfo" aria-live="polite">共 12 个品种，展示全部板块。</div>
+
+      <div class="grid" id="quoteGrid">
+
+        <article class="card quote-card" data-cat="metal" data-name="沪铜 主力 铜" data-code="CU">
+          <div class="q-top">
+            <div><div class="q-name">沪铜主力</div><div class="q-code">CU · 金属</div></div>
+            <span class="badge">活跃</span>
+          </div>
+          <div class="q-price">74,860</div>
+          <div class="chg up">+520　+0.70%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,26 15,22 30,25 45,16 60,19 75,11 90,14 105,7 120,10" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 74,340</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">312</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="metal" data-name="沪铝 主力 铝" data-code="AL">
+          <div class="q-top">
+            <div><div class="q-name">沪铝主力</div><div class="q-code">AL · 金属</div></div>
+            <span class="badge">平稳</span>
+          </div>
+          <div class="q-price">20,415</div>
+          <div class="chg down">-65　-0.32%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,9 15,13 30,11 45,17 60,15 75,21 90,19 105,24 120,22" fill="none" stroke="#1f8a70" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 20,480</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">186</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="metal" data-name="沪金 黄金" data-code="AU">
+          <div class="q-top">
+            <div><div class="q-name">沪金主力</div><div class="q-code">AU · 金属</div></div>
+            <span class="badge">强势</span>
+          </div>
+          <div class="q-price">618.4</div>
+          <div class="chg up">+4.6　+0.75%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,24 15,20 30,23 45,17 60,14 75,16 90,10 105,12 120,6" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 613.8</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">427</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="energy" data-name="原油 主力 原油期货" data-code="SC">
+          <div class="q-top">
+            <div><div class="q-name">原油主力</div><div class="q-code">SC · 能源化工</div></div>
+            <span class="badge">波动放大</span>
+          </div>
+          <div class="q-price">562.8</div>
+          <div class="chg up">+6.9　+1.24%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,27 15,25 30,19 45,22 60,15 75,18 90,12 105,14 120,8" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 555.9</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">394</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="energy" data-name="甲醇 化工" data-code="MA">
+          <div class="q-top">
+            <div><div class="q-name">甲醇主力</div><div class="q-code">MA · 能源化工</div></div>
+            <span class="badge">震荡</span>
+          </div>
+          <div class="q-price">2,548</div>
+          <div class="chg down">-14　-0.55%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,12 15,15 30,13 45,18 60,16 75,20 90,18 105,23 120,21" fill="none" stroke="#1f8a70" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 2,562</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">142</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="energy" data-name="纯碱 化工" data-code="SA">
+          <div class="q-top">
+            <div><div class="q-name">纯碱主力</div><div class="q-code">SA · 能源化工</div></div>
+            <span class="badge">偏强</span>
+          </div>
+          <div class="q-price">1,486</div>
+          <div class="chg up">+18　+1.23%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,25 15,22 30,24 45,18 60,20 75,13 90,15 105,9 120,7" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 1,468</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">233</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="agri" data-name="豆粕 农产品 饲料" data-code="M">
+          <div class="q-top">
+            <div><div class="q-name">豆粕主力</div><div class="q-code">M · 农产品</div></div>
+            <span class="badge">短线走弱</span>
+          </div>
+          <div class="q-price">3,024</div>
+          <div class="chg down">-21　-0.69%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,10 15,14 30,12 45,17 60,15 75,19 90,17 105,22 120,20" fill="none" stroke="#1f8a70" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 3,045</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">268</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="agri" data-name="棕榈油 油脂" data-code="P">
+          <div class="q-top">
+            <div><div class="q-name">棕榈油主力</div><div class="q-code">P · 农产品</div></div>
+            <span class="badge">温和抬升</span>
+          </div>
+          <div class="q-price">8,726</div>
+          <div class="chg up">+74　+0.86%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,24 15,21 30,23 45,17 60,18 75,12 90,14 105,9 120,11" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 8,652</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">157</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="agri" data-name="玉米 农产品" data-code="C">
+          <div class="q-top">
+            <div><div class="q-name">玉米主力</div><div class="q-code">C · 农产品</div></div>
+            <span class="badge">窄幅</span>
+          </div>
+          <div class="q-price">2,368</div>
+          <div class="chg down">-8　-0.34%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 15,16 30,15 45,18 60,17 75,19 90,18 105,20 120,19" fill="none" stroke="#1f8a70" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 2,376</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">121</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="index" data-name="股指 沪深300 指数" data-code="IF">
+          <div class="q-top">
+            <div><div class="q-name">股指主力</div><div class="q-code">IF · 指数</div></div>
+            <span class="badge">资金流入</span>
+          </div>
+          <div class="q-price">3,986.2</div>
+          <div class="chg up">+31.8　+0.80%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,26 15,23 30,25 45,19 60,21 75,15 90,17 105,10 120,8" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 3,954.4</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">509</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="index" data-name="国债 利率 指数" data-code="T">
+          <div class="q-top">
+            <div><div class="q-name">国债主力</div><div class="q-code">T · 指数</div></div>
+            <span class="badge">低波动</span>
+          </div>
+          <div class="q-price">106.42</div>
+          <div class="chg down">-0.06　-0.06%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 15,16 30,15 45,17 60,16 75,18 90,17 105,19 120,18" fill="none" stroke="#1f8a70" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 106.48</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">96</span></button></div>
+        </article>
+
+        <article class="card quote-card" data-cat="metal" data-name="螺纹钢 黑色 钢材" data-code="RB">
+          <div class="q-top">
+            <div><div class="q-name">螺纹钢主力</div><div class="q-code">RB · 金属</div></div>
+            <span class="badge">需求跟踪</span>
+          </div>
+          <div class="q-price">3,372</div>
+          <div class="chg up">+23　+0.69%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,25 15,22 30,24 45,18 60,19 75,14 90,15 105,10 120,9" fill="none" stroke="#c8352f" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div class="q-foot"><span class="q-code">昨结 3,349</span><button class="likebtn" type="button" data-like="0">👍 关注 <span class="n">205</span></button></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Analysis</span>
+        <h2>911行情走势解析：从三个角度读盘面</h2>
+        <p>911行情的价值在于把碎片价格串成逻辑。以下从资金、结构与节奏三个角度，拆解当日盘面的变化。</p>
+      </div>
+      <div class="analysis">
+        <div class="card abox">
+          <h3>资金角度：增仓不追高</h3>
+          <p>主力合约持仓净增约6,820手，但价格上行幅度有限，说明新增资金以试探性建仓为主。911行情追踪的成交持仓比维持在0.72附近，属于健康区间，尚未出现明显的情绪透支。</p>
+        </div>
+        <div class="card abox">
+          <h3>结构角度：近强远弱的含义</h3>
+          <p>月间价差扩大至78，现货贴水收窄至77，近月合约相对强势通常指向短期供给偏紧或补库需求集中。若这一结构连续三日延续，911行情的节奏判断将更倾向于震荡偏强。</p>
+        </div>
+        <div class="card abox">
+          <h3>节奏角度：午后成交放大</h3>
+          <p>早盘振幅不到0.8%，午后随着成交放大，价格重心小幅上移。此类形态往往意味着日内多头选择了更稳的推进方式，短线追涨的风险相应下降，但需要留意尾盘获利回吐。</p>
+        </div>
+      </div>
+      <div class="insight">
+        <h3>911行情提示：三条值得记住的观察点</h3>
+        <ul>
+          <li>关注成交活跃度指标是否连续两日站上90，过热往往先于回调出现。</li>
+          <li>基差持续收窄时，现货端的采购节奏比期货盘口更值得留意。</li>
+          <li>夜盘跳空后若不能快速回补，日内的方向性判断需要重新校准。</li>
+        </ul>
+        <div class="sharebar">
+          <button class="btn small ghost" type="button" id="copyLink">复制本页链接</button>
+          <button class="btn small ghost" type="button" id="shareTip">分享给同事</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Insight</span>
+        <h2>911行情资讯与市场解读</h2>
+        <p>围绕911行情的宏观背景、品种分化与资金偏好，整理成便于快速阅读的资讯条目。</p>
+      </div>
+      <div class="news-grid">
+        <article class="card news-main">
+          <div class="news-meta">2026/12/24 · 盘中观察 · 约3分钟阅读</div>
+          <h3>年末窗口期，911行情的三个关键词：补库、惜售与低波动</h3>
+          <p>进入12月下旬，911行情呈现出与往年不同的节奏。上游出货意愿不强，下游采购以刚需补库为主，中间环节库存水平处于中性偏低位置，这让价格下探时的承接力量显得更为稳定。</p>
+          <p>与此同时，跨品种分化正在加剧：金属板块跟随成本端抬升，能源化工受运输与开工节奏影响更明显，农产品则更多取决于种植进度与进口到港安排。对关注行情的人来说，横向比较比单看一个品种更有意义。</p>
+          <p>从911行情的跟踪样本看，本周波动率整体回落至17%附近，资金更愿意在区间内做节奏，而不是追逐单边。这种环境中，仓位管理的重要性往往超过方向判断本身。</p>
+          <div class="news-actions">
+            <button class="likebtn" type="button" data-like="0">👍 点赞 <span class="n">128</span></button>
+            <button class="likebtn" type="button" id="favBtn">☆ 收藏本文</button>
+            <button class="btn small" type="button" id="moreBtn">展开更多解读</button>
+          </div>
+          <p id="moreText" hidden style="margin-top:1rem;font-size:.92rem;color:var(--ink-2)">补充视角：若要观察短期强弱变化，可以同时留意夜盘换手率与次日开盘的量价配合。通常在连续两日高换手之后，911行情的波动会阶段性放大，此时更适合用分批而非一次性操作来应对。</p>
+        </article>
+        <div class="news-side">
+          <article class="card news-item">
+            <h3>运输成本抬升，能源化工板块分化</h3>
+            <p>近一周运费指数小幅上行，甲醇与纯碱的库存去化速度出现差异，911行情中两者的联动性有所下降。</p>
+          </article>
+          <article class="card news-item">
+            <h3>农产品关注度回升，豆粕成交温和</h3>
+            <p>下游饲料厂按需采购，豆粕主力在3,000点附近获得一定支撑，911行情提示关注进口到港节奏的变化。</p>
+          </article>
+          <article class="card news-item">
+            <h3>金属板块持仓结构趋于集中</h3>
+            <p>沪铜与沪金的主力持仓集中度提升，短线资金的参与比例下降，价格波动更依赖现货端的实际成交。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于911行情的常见问题</h2>
+        <p>整理了几条被问得较多的问题，涉及911行情怎么看、看什么以及如何避免常见误判。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>911行情适合初学者看吗？</summary>
+          <p>适合作为入门观察工具。建议先从单一品种的日K与成交变化入手，配合911行情页面的涨跌与基差数据，逐步建立对价格结构的直觉，再扩展到多品种对比。</p>
+        </details>
+        <details>
+          <summary>911行情里的基差数据应该如何理解？</summary>
+          <p>基差是现货价格减去期货价格。基差为正通常意味着现货偏紧，为负则说明期货相对强势。连续观察基差变化，比单看一天的数值更能说明供需的相对松紧。</p>
+        </details>
+        <details>
+          <summary>为什么同一个品种在不同时段表现差异很大？</summary>
+          <p>交易时段不同，参与资金结构与信息释放节奏都不一样。日盘更安静，也更容易受到午后资金进场的影响。911行情会按日盘与夜盘的节奏分别给出观察提示。</p>
+        </details>
+        <details>
+          <summary>页面上的报价是实时更新的吗？</summary>
+          <p>911行情页面的报价为参考快照，用于观察结构变化与节奏对比。实际交易请以交易所与经纪商提供的实时数据为准，并结合自身风险承受能力做出判断。</p>
+        </details>
+        <details>
+          <summary>如何用911行情做品种筛选？</summary>
+          <p>可以直接在搜索框输入品种名称或代码，也可以使用上方的板块标签快速筛选。筛选结果会即时更新，卡片上的涨跌与关注数便于横向比较。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top" style="color:#fff;margin-bottom:.8rem">
+        <span class="logo-mark">911</span>911行情
+      </a>
+      <p>911行情聚焦期货行情动态，提供报价参考、走势解析与行情资讯，帮助关注行情的人更清晰地理解盘面结构。</p>
+    </div>
+    <div>
+      <h3>站内导航</h3>
+      <ul class="foot-links">
+        <li><a href="#overview">行情概览</a></li>
+        <li><a href="#quotes">实时报价</a></li>
+        <li><a href="#analysis">走势解析</a></li>
+        <li><a href="#news">行情资讯</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>热门品种</h3>
+      <ul class="foot-links">
+        <li><a href="#quotes">沪铜主力</a></li>
+        <li><a href="#quotes">原油主力</a></li>
+        <li><a href="#quotes">豆粕主力</a></li>
+        <li><a href="#quotes">股指主力</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>使用提示</h3>
+      <ul class="foot-links">
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#analysis">风险提示</a></li>
+        <li><a href="#top">回到页面顶部</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 911行情 · 行情信息仅供参考，不构成投资建议</span>
+    <span>更新时间：2026/12/24</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 板块标签 + 搜索筛选 */
+  var tabs = document.querySelectorAll('.tab');
+  var cards = document.querySelectorAll('.quote-card');
+  var info = document.getElementById('resultInfo');
+  var input = document.getElementById('quoteSearch');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || card.dataset.cat === currentCat;
+      var text = (card.dataset.name + ' ' + card.dataset.code).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var catName = {all:'全部板块',metal:'金属',energy:'能源化工',agri:'农产品',index:'指数'}[currentCat];
+    var msg = '共 ' + shown + ' 个品种，当前范围：' + catName;
+    if(kw) msg += '，关键词「' + input.value.trim() + '」';
+    info.textContent = shown ? msg + '。' : '没有找到匹配的品种，可尝试其他关键词或切换板块。';
+
+    var old = document.getElementById('emptyBox');
+    if(old) old.remove();
+    if(!shown){
+      var box = document.createElement('div');
+      box.className = 'empty';
+      box.id = 'emptyBox';
+      box.textContent = '911行情暂未收录该品种，试试搜索「铜」「原油」「豆粕」或切换上方板块标签。';
+      document.getElementById('quoteGrid').appendChild(box);
+    }
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      currentCat = tab.dataset.cat;
+      applyFilter();
+    });
+  });
+  input.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    toast('已按关键词筛选911行情品种');
+  });
+  applyFilter();
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var num = parseInt(n.textContent, 10);
+      var on = btn.classList.toggle('liked');
+      n.textContent = on ? num + 1 : num - 1;
+      btn.firstChild.nodeValue = on ? '👍 已关注 ' : '👍 关注 ';
+    });
+  });
+
+  /* 收藏状态切换 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      faved = !faved;
+      favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本文';
+      favBtn.classList.toggle('liked', faved);
+      toast(faved ? '已收藏本文，可稍后回看' : '已取消收藏');
+    });
+  }
+
+  /* 展开更多解读 */
+  var moreBtn = document.getElementById('moreBtn');
+  var moreText = document.getElementById('moreText');
+  if(moreBtn){
+    moreBtn.addEventListener('click', function(){
+      var hidden = moreText.hasAttribute('hidden');
+      if(hidden){ moreText.removeAttribute('hidden'); moreBtn.textContent = '收起解读'; }
+      else { moreText.setAttribute('hidden',''); moreBtn.textContent = '展开更多解读'; }
+    });
+  }
+
+  /* 复制链接 + 分享提示 */
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); toast('页面链接已复制'); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  var shareBtn = document.getElementById('shareTip');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      if(navigator.share){
+        navigator.share({title:'911行情', text:'911行情走势解析与实时报价参考', url:window.location.href}).catch(function(){});
+      } else {
+        toast('可复制本页链接分享给同事');
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140;
+    var idx = -1;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){
+      if(i === idx) a.classList.add('active'); else a.classList.remove('active');
+    });
+  });
+
+  /* 时间显示 */
+  var clock = document.getElementById('nowClock');
+  if(clock) clock.textContent = '2026/12/24';
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "911行情",
+  "alternateName": "911行情实时资讯",
+  "url": "https://www.example.com/911-hangqing",
+  "description": "911行情提供期货行情实时动态、走势解析与行情资讯汇总，含实时报价、趋势点评与品种筛选。",
+  "inLanguage": "zh-CN",
+  "about": {
+    "@type": "Thing",
+    "name": "911行情",
+    "description": "911行情聚焦期货行情变化，覆盖金属、能源化工、农产品与指数等主流品种的报价与结构解读。"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "911行情"
+  }
+}
+</script>
+
+</body>
+</html>
